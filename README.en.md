@@ -11,9 +11,9 @@ The law of Ukraine as a git history: one file per article, one commit per versio
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Ukraine's national law, which global-law reads at `ukraine/national/acts/`.
 
-**What is in it now:** the Constitution and four codes (the Civil, Criminal, Criminal Procedure and Labour Codes), each in one version, the revision in force when it was read: 2,993 articles and other provisions in all. [`REPRODUCE.md`](REPRODUCE.md) lists each act with its version and how it was built.
+**What is in it now:** the Constitution with all ten of its editions (1996 to 2020), and the codes with every edition the Verkhovna Rada's database holds, added code by code from the Civil Code on; the 6,824 laws in force follow, every edition each. The build is running; [`REPRODUCE.md`](REPRODUCE.md) says how it is made and [`STRUCTURE.md`](STRUCTURE.md) how it is laid out.
 
-Each act is a folder (`labour-code/` is the Кодекс законів про працю України, the Labour Code, 322-VIII of 10 December 1971) with one file per article (`art-001.md`; `art-002-1.md` is Article 2-1) and one for its final or transitional provisions; the folder's `README.md` lists its articles.
+Each act is a folder (`kodeksy/kodeks-zakoniv-pro-pratsiu/` is the Кодекс законів про працю України, the Labour Code, 322-VIII of 10 December 1971; laws are in `zakony/<year>/`) with one file per article (`stattia-0001.md`; `stattia-0002-1.md` is Article 2-1) and one for its final or transitional provisions; the folder's `README.md` lists its editions.
 
 The text is in Ukrainian, as zakon.rada.gov.ua publishes it. An English translation is not part of this record.
 
@@ -21,10 +21,10 @@ The text is in Ukrainian, as zakon.rada.gov.ua publishes it. An English translat
 
 | Question | Command |
 | --- | --- |
-| Every change to Article 1 of the Labour Code | `git log -p --word-diff -- labour-code/art-001.md` |
-| Which act wrote each line of Article 1? | `git blame labour-code/art-001.md` |
-| Every version of the Labour Code, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- labour-code ':!labour-code/README.md'` |
-| Article 1 as in force on 1 November 2026 | `python tools/on.py 2026-11-01 labour-code art-001` |
+| Every change to Article 1 of the Labour Code | `git log -p --word-diff -- kodeksy/kodeks-zakoniv-pro-pratsiu/stattia-0001.md` |
+| Which act wrote each line of Article 1? | `git blame kodeksy/kodeks-zakoniv-pro-pratsiu/stattia-0001.md` |
+| Every version of the Labour Code, with the day each took effect | `git log --format="%h %(trailers:key=In-force,valueonly,separator=) %an" -- kodeksy/kodeks-zakoniv-pro-pratsiu ':!kodeksy/kodeks-zakoniv-pro-pratsiu/README.md'` |
+| Article 1 as in force on 1 November 2026 | `python tools/on.py 2026-11-01 kodeksy/kodeks-zakoniv-pro-pratsiu stattia-0001` |
 
 **Outside git**, we also host this record publicly, for free:
 
@@ -40,7 +40,7 @@ Both assistants read the record through the free Global law connector (MCP, `htt
 ```sh
 git clone --depth 1 https://github.com/lexifina/global-law && cd global-law
 python3 tools/countries.py add ukraine/national/acts
-python3 tools/law.py show 2026-11-01 ukraine/national/acts/labour-code/art-001.md
+python3 tools/law.py show 2026-11-01 ukraine/national/acts/kodeksy/kodeks-zakoniv-pro-pratsiu/stattia-0001.md
 ```
 
 Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local MCP server with the same tools ([MCP.md](https://github.com/lexifina/global-law/blob/main/MCP.md)).
@@ -49,31 +49,30 @@ Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local M
 
 Each commit is dated at noon, Europe/Kyiv, on the day the version took effect, and carries it in its `In-force:` trailer:
 
-- each version is the revision zakon.rada.gov.ua shows ("Редакція від ..."), dated as the site dates it: from the day the law or decision that made it took effect, which the commit message names (the Labour Code's is the revision of 31 July 2026, basis Law 4742-IX);
-- the Constitution's version is its revision of 1 January 2020 (Law 27-IX of 3 September 2019); the Criminal Procedure Code's is dated 21 July 2026, the day of a Constitutional Court decision declaring some of its provisions unconstitutional.
+- each version is an edition zakon.rada.gov.ua shows ("Редакція від ..."), dated as the site dates it: from the day the law or decision that made it took effect, which the commit message names (the Constitution's edition of 1 January 2020 has basis Law 27-IX of 3 September 2019);
+- an act's first text is dated by the day it entered into force, as its card in the database gives it ("набрання чинності"); editions after today are left out until they take effect.
 
-Each act's one version is its "oldest version available", credited to the publisher, the Verkhovna Rada of Ukraine (Zakonodavstvo Ukrainy); when later versions are added, each is credited to the law that made it.
+Each edition is credited to the law or decision named as its basis (підстава); the first text is credited to the act itself, and an edition with no basis named to the publisher, the Verkhovna Rada of Ukraine (Zakonodavstvo Ukrainy). The five acts of the first build (2026-10-30) also keep their first single version, credited to the publisher.
 
 ## How it is checked
 
-- Every version is read back from git on the day it took effect and on the day before, and must match the corpus it was built from (`tools/check_repo.py`): 5 versions of 5 acts, 0 mismatches.
-- A second build from the same corpus gave identical hashes for every history commit and tag. Results are in `REPRODUCE.md`.
+- Every edition is the publisher's own plain text of that edition, fetched from the Verkhovna Rada's open data portal; each commit names it in `Text-source:` and the same edition on zakon.rada.gov.ua in `Source:`.
 - History is append-only: no merge commits, commit dates never go backwards, no commit dated in the future, and every commit's trailers parse.
-- The wording of the law is not changed: chapter headings, the site's editorial notes in braces and the list of amending laws are left out, and spacing, quotes and dashes are normalised (see `LICENSE`).
+- The wording of the law is not changed: the site's editorial notes in braces and the list of amending laws are kept as the publisher gives them, and the headings of books, sections and chapters are in each act's `struktura.md` (see `LICENSE`).
 - [vulnerabilities/](vulnerabilities/README.en.md): possible drafting mistakes in this law, found by global-law's detectors and checked by hand. Not run yet.
 
 ## What it does not show
 
-- **Earlier versions.** Each act is here only in the revision in force when it was read; zakon.rada.gov.ua lists earlier revisions of each (for the Constitution, those of 1996, 2006, 2010, 2011, 2013, 2014, 2016 and 2019), not built yet.
-- **Which law made each change.** With one version per act, `git blame` names the publisher for every line, not the amending law.
-- **Other law.** Only these five acts are here: no other laws or by-laws, local acts, case law or treaties. The Commercial Code (Господарський кодекс) is not included: it ceased to be in force on 28 August 2025.
-- **Headings and notes.** Chapter headings and the site's notes in braces are not in the files; Articles 121-123 of the Constitution were repealed with Chapter VII in 2016 and are not in the text.
+- **Future editions.** Editions the database already holds for days after today are left out until they take effect.
+- **Which law made each change.** Where one edition carries several laws, the commit names the first as author and all of them in `Amending-act:`.
+- **Other law.** No Verkhovna Rada resolutions, presidential decrees, Cabinet acts or other by-laws, local acts, case law or treaties yet. The Commercial Code (Господарський кодекс) is here as history only: it ceased to be in force on 28 August 2025.
+- **Headings and notes.** Articles 121-123 of the Constitution were repealed with Chapter VII in 2016 and are not in the text.
 
 ## Sources
 
 | Source | Kind | Past versions | Notes |
 | --- | --- | --- | --- |
-| [Законодавство України](https://zakon.rada.gov.ua) (Verkhovna Rada of Ukraine) | Official legislation database | the site lists every revision; one per act is built | The current revision of each act, read from Internet Archive captures of October 2026 |
+| [Законодавство України](https://zakon.rada.gov.ua) (Verkhovna Rada of Ukraine) | Official legislation database | every edition the database holds | Read from the Verkhovna Rada's open data portal ([data.rada.gov.ua](https://data.rada.gov.ua)) within its API terms; the first build's five versions from Internet Archive captures of October 2026 |
 
 ## Licence
 
