@@ -1,0 +1,15 @@
+{
+  "corpus": "ua/national/acts",
+  "name": "Ukrainian law: the Constitution, the codes and the laws in force, every edition in the Verkhovna Rada's database",
+  "label": "Ukraine",
+  "language": "uk",
+  "dates": {
+    "commit": "in-force",
+    "other_trailers": ["In-force-basis", "Source", "Text-source", "Kind", "Act-path", "Edition", "Amending-act"],
+    "time": "12:00 Europe/Kyiv (UTC+2, UTC+3 in summer time)"
+  },
+  "in_force_trailer": "In-force",
+  "has_future_branch": false,
+  "author": "the act named as each edition's basis (підстава) in the Verkhovna Rada's database; the first text is authored by the act itself",
+  "sources": ["https://zakon.rada.gov.ua", "https://data.rada.gov.ua"]
+}

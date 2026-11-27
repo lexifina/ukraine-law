@@ -1,18 +1,31 @@
-The legal text is the Конституція України (adopted 28 June 1996), in the revision of 1 January 2020, as published by the
-Verkhovna Rada of Ukraine on Законодавство України (https://zakon.rada.gov.ua/laws/show/254%D0%BA/96-%D0%B2%D1%80),
-read from an Internet Archive capture of 23 October 2026, retrieved 29 October 2026. The Verkhovna Rada's open data is
-published under CC BY 4.0 (https://data.rada.gov.ua/open/main/api); the text of a law is an official document.
+The legal text is the law of Ukraine as the Verkhovna Rada of Ukraine publishes it in its database Законодавство
+України (https://zakon.rada.gov.ua): the Constitution of Ukraine, the codes and the laws, every edition (редакція).
+It is read from the Verkhovna Rada's open data portal (https://data.rada.gov.ua), as plain text
+(https://data.rada.gov.ua/laws/show/<number>/ed<date>.txt), with the portal's bulk lists of document cards, editions
+and document histories (https://data.rada.gov.ua/ogd/zak/laws/), from 27 November 2026 on.
 
-The Кримінальний кодекс України (2341-III of 5 April 2001) is likewise from https://zakon.rada.gov.ua/laws/show/2341-14, read from an Internet Archive capture, retrieved 30 October 2026.
+Official texts are not protected by copyright in Ukraine. Закон України "Про авторське право і суміжні права"
+№ 2811-IX від 01.12.2022, стаття 8, частина перша (https://zakon.rada.gov.ua/laws/show/2811-20):
+"Не охороняються авторським правом: ... 3) акти органів державної влади, органів місцевого самоврядування, офіційні
+документи політичного, законодавчого, адміністративного і судового характеру (закони, укази, постанови, рішення,
+державні стандарти тощо), а також їх проекти та офіційні переклади".
 
-The Цивільний кодекс України (435-IV of 16 January 2003) is likewise from https://zakon.rada.gov.ua/laws/show/435-15, read from an Internet Archive capture, retrieved 30 October 2026.
+The open data portal's terms of use (https://data.rada.gov.ua/open/data/laws): "Дані Порталу є доступними для їх
+подальшого вільного використання та поширення. Будь-яка особа може вільно копіювати, публікувати, поширювати,
+використовувати, у тому числі в комерційних цілях, у поєднанні з іншою інформацією або шляхом включення до складу
+власного продукту, публічну інформацію у формі відкритих даних з обов'язковим посиланням на джерело отримання такої
+інформації." The portal's content is under the Creative Commons Attribution 4.0 International licence unless stated
+otherwise (https://creativecommons.org/licenses/by/4.0/). Source: Верховна Рада України, Законодавство України,
+https://zakon.rada.gov.ua; open data https://data.rada.gov.ua. Every commit names its own source page.
 
-The Кримінальний процесуальний кодекс України (4651-VI of 13 April 2012) and the Кодекс законів про працю України (322-VIII of 10 December 1971) are likewise from https://zakon.rada.gov.ua/laws/show/4651-17 and https://zakon.rada.gov.ua/laws/show/322-08, read from Internet Archive captures, retrieved 30 October 2026.
+The five acts of the first build (2026-10-30: the Constitution and the Civil, Criminal, Criminal Procedure and Labour
+Codes, one version each) were read from Internet Archive captures of zakon.rada.gov.ua; their later history comes
+from the open data portal as above.
 
-Changes made by Lexifina: each version was converted to one Markdown file per provision, one paragraph per line;
-spacing, quotes and dashes were normalised; headings, page numbers and footnote markers were left out; and the
-versions were arranged as git commits credited to the publisher. The wording of the law was not changed. The
-publisher does not endorse this repository.
+Changes made by Lexifina: each edition was split into one Markdown file per article, one paragraph per line, with the
+heading structure in struktura.md; the editions were arranged as git commits dated by the day each applies from and
+credited to the act named as its basis. The wording of the law was not changed. The Verkhovna Rada does not endorse
+this repository.
 
 Lexifina's own contributions (the arrangement of the history, the commit messages, the tables and the tools) are
 dedicated to the public domain under CC0 1.0 Universal:
